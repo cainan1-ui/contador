@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Controle de Galões</title>
+    <style>
+      body {
+        background: #0f172a;
+        color: white;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .box {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: none;
+      }
+
+      button {
+        width: 48%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        background: #22c55e;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button.remove {
+        background: #ef4444;
+      }
+
+      .saldo {
+        background: #334155;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Controle de Galões</h1>
+
+    <div class="box">
+      <label>Total atual:</label>
+      <div class="saldo"><span id="quantidade">0</span> galões</div>
+
+      <input id="valor" type="number" placeholder="Quantidade" />
+
+      <div style="display: flex; justify-content: space-between">
+        <button onclick="adicionar()">Adicionar</button>
+        <button class="remove" onclick="remover()">Usar</button>
+      </div>
+    </div>
+
+    <script>
+      let qtd = Number(localStorage.getItem("galoes")) || 0;
+
+      function atualizarTela() {
+        document.getElementById("quantidade").textContent = qtd;
+        localStorage.setItem("galoes", qtd);
+      }
+
+      function adicionar() {
+        let v = Number(document.getElementById("valor").value);
+        console.log("ADICIONAR:", v, "ANTES:", qtd);
+        qtd += v;
+        console.log("DEPOIS:", qtd);
+        atualizarTela();
+      }
+
+      function remover() {
+        let v = Number(document.getElementById("valor").value);
+        console.log("REMOVER:", v, "ANTES:", qtd);
+        qtd -= v;
+        console.log("DEPOIS:", qtd);
+        atualizarTela();
+      }
+
+      atualizarTela();
+    </script>
+  </body>
+</html>
